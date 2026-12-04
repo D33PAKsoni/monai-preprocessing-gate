@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 
 from .affine_geometry import CASE_ID as AFFINE_CASE_ID, run_affine_geometry
 from .probe import CASE_ID, MONAI_VERSION, run_probe
+from .spacing_metadata import CASE_ID as METADATA_CASE_ID, run_spacing_metadata
 
 
 MODEL = "Qwen/Qwen3-Reranker-0.6B"
@@ -27,12 +28,16 @@ CASES = (
         "source": "https://github.com/Project-MONAI/MONAI/pull/9333",
     },
     {
-        "id": "spacing-metadata",
+        "id": METADATA_CASE_ID,
         "text": "Spacingd crashes while updating scalar sidecar values such as image_path or image_index that share the image key prefix.",
         "source": "https://github.com/Project-MONAI/MONAI/issues/9165",
     },
 )
-RUNNERS = {CASE_ID: run_probe, AFFINE_CASE_ID: run_affine_geometry}
+RUNNERS = {
+    CASE_ID: run_probe,
+    AFFINE_CASE_ID: run_affine_geometry,
+    METADATA_CASE_ID: run_spacing_metadata,
+}
 
 
 def local_rank(symptom):

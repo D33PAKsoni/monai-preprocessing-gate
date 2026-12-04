@@ -1,0 +1,4 @@
+{"time_utc": "2026-12-04T14:56:24.228902+00:00", "event": "started", "ranker": "local", "rank_only": false}
+{"time_utc": "2026-12-04T14:56:24.230906+00:00", "event": "ranked", "scores": [{"item_id": "spacing-metadata", "score": 7}, {"item_id": "monai-9224", "score": 2}, {"item_id": "affine-geometry", "score": 1}]}
+{"time_utc": "2026-12-04T14:56:24.231902+00:00", "event": "replay_started", "case_id": "spacing-metadata"}
+{"time_utc": "2026-12-04T14:56:31.589872+00:00", "event": "replay_finished", "case_id": "spacing-metadata", "verified": true}

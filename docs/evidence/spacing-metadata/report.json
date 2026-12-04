@@ -1,0 +1,155 @@
+{
+  "ranker": "local",
+  "symptom": "Spacingd crashes on scalar sidecar values image_path and image_index.",
+  "scores": [
+    {
+      "item_id": "spacing-metadata",
+      "score": 7
+    },
+    {
+      "item_id": "monai-9224",
+      "score": 2
+    },
+    {
+      "item_id": "affine-geometry",
+      "score": 1
+    }
+  ],
+  "selected": {
+    "id": "spacing-metadata",
+    "text": "Spacingd crashes while updating scalar sidecar values such as image_path or image_index that share the image key prefix.",
+    "source": "https://github.com/Project-MONAI/MONAI/issues/9165"
+  },
+  "status": "verified",
+  "result": {
+    "case_id": "spacing-metadata",
+    "monai_version": "1.6.1",
+    "torch_version": "2.14.1+cpu",
+    "nibabel_version": "5.5.0",
+    "fixture": "spacing-fixture.nii.gz",
+    "fixture_sha256": "e74507ec633082c105ba1afad2363127eff14a9444083f6291a3444ba6872f6e",
+    "input_shape": [
+      9,
+      7,
+      5
+    ],
+    "input_metadata_affine": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        11.0
+      ],
+      [
+        0.0,
+        1.5,
+        0.0,
+        -7.0
+      ],
+      [
+        0.0,
+        0.0,
+        2.0,
+        4.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "input_sidecars": {
+      "image_path": "spacing-fixture.nii.gz",
+      "image_index": 7
+    },
+    "target_spacing_mm": [
+      2.0,
+      3.0,
+      4.0
+    ],
+    "candidate_scope": [
+      "image",
+      "image_meta_dict"
+    ],
+    "before": {
+      "completed": false,
+      "error_type": "AttributeError",
+      "error": "'str' object has no attribute 'update'",
+      "sidecar_key": "image_path"
+    },
+    "after": {
+      "completed": true,
+      "output_shape": [
+        5,
+        4,
+        3
+      ],
+      "output_affine": [
+        [
+          2.0,
+          0.0,
+          0.0,
+          11.0
+        ],
+        [
+          0.0,
+          3.0,
+          0.0,
+          -7.0
+        ],
+        [
+          0.0,
+          0.0,
+          4.0,
+          4.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "metadata_affine": [
+        [
+          2.0,
+          0.0,
+          0.0,
+          11.0
+        ],
+        [
+          0.0,
+          3.0,
+          0.0,
+          -7.0
+        ],
+        [
+          0.0,
+          0.0,
+          4.0,
+          4.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "sidecars": {
+        "image_path": "spacing-fixture.nii.gz",
+        "image_index": 7
+      }
+    },
+    "checks": {
+      "original_crashes_on_scalar_sidecar": true,
+      "candidate_preserves_image_path": true,
+      "candidate_preserves_image_index": true,
+      "candidate_metadata_affine_matches_output": true,
+      "candidate_metadata_affine_refreshed": true
+    },
+    "verified": true,
+    "preview": null
+  }
+}

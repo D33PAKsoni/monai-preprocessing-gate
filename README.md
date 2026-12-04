@@ -28,7 +28,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m monai_gate --rank local --out runs\local-01
 ```
 
-Each run requires a new output directory. A successful replay writes `report.json`, `actions.jsonl`, and `mask-before-after.png`. The original mask is on the left, the candidate is on the right, and red marks non-binary voxels. Exit codes are `0` for a successful replay or rank-only run, `1` for an execution error or failed check, and `2` for a hold.
+Each run requires a new output directory. A successful replay writes `report.json` and `actions.jsonl`. The fractional-label and affine cases also save `mask-before-after.png`, with the original mask on the left and the candidate on the right. Red marks non-binary voxels. The spacing metadata case saves its generated NIfTI fixture. Exit codes are `0` for a successful replay or rank-only run, `1` for an execution error or failed check, and `2` for a hold.
 
 For a quick command that uses only the standard library, run `py -3.12 -m monai_gate --rank-only --out runs\rank-01`. It reports the selected case and its public source.
 
@@ -38,6 +38,15 @@ On MONAI 1.6.1, `Spacingd` with `recompute_affine=True` lost the fixture's x-axi
 
 ```powershell
 .\.venv\Scripts\python.exe -m monai_gate --rank local --symptom 'Recompute_affine loses the flipped axis and nonzero origin after anisotropic spacing.' --out runs\affine-01
+```
+
+## Spacing metadata replay
+
+On MONAI 1.6.1, the original `Spacingd` run raised `AttributeError` when it tried to update the scalar `image_path` as metadata. The staged run passed only `image` and `image_meta_dict` to the transform, then restored `image_path` and `image_index` with their original values and types. The `9 × 7 × 5` NIfTI resampled to `5 × 4 × 3`, and the refreshed metadata affine exactly matched the output affine. [Verification report](docs/evidence/spacing-metadata/report.json) · [Action log](docs/evidence/spacing-metadata/actions.jsonl) · [NIfTI fixture](docs/evidence/spacing-metadata/spacing-fixture.nii.gz)
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install nibabel==5.5.0
+.\.venv\Scripts\python.exe -m monai_gate --rank local --symptom 'Spacingd crashes on scalar sidecar values image_path and image_index.' --out runs\spacing-01
 ```
 
 ## Live SIE run
@@ -56,7 +65,7 @@ Set `SIE_API_KEY` in your environment using a [Superlinked console key](https://
 |---|---|
 | [Fractional labels](https://github.com/Project-MONAI/MONAI/issues/9224) | Verified on CPU with both the local and live SIE rankers |
 | [Affine geometry](https://github.com/Project-MONAI/MONAI/pull/9333) | `AF-01` verified on CPU with the local ranker |
-| [Spacing metadata](https://github.com/Project-MONAI/MONAI/issues/9165) | Evidence registered, replay pending |
+| [Spacing metadata](https://github.com/Project-MONAI/MONAI/issues/9165) | `MD-01` verified on CPU with the local ranker |
 
 The held-out ranking comparison is pending.
 
