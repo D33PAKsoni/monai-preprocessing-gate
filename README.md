@@ -1,0 +1,45 @@
+Workflow: An imaging ML engineer investigates preprocessing failures before releasing a MONAI pipeline.\
+Input: A plain-language symptom and a generated 3D segmentation mask on MONAI 1.6.1.\
+Action: Rank public incident evidence, replay the original pipeline, and run a staged per-label interpolation override.\
+Proof: Count fractional voxels, check the output class set and shape, and save a before-and-after image and action log.
+
+# MONAI Preprocessing Gate
+
+Infer-a-Thon 2026 · Track 2 · Agentic Engineering
+
+Superlinked has permission to republish this project as an example.
+
+The starter replays a reported issue where lazy spacing, rotation, and padding turn a binary segmentation mask into fractional labels. The second run applies a nearest-neighbor override to the label key. The verifier expects the staged output to contain both classes `{0, 1}`, zero fractional voxels, and spatial shape `72 × 72 × 72`. [Upstream issue #9224](https://github.com/Project-MONAI/MONAI/issues/9224) · [Upstream workaround](https://github.com/Project-MONAI/MONAI/pull/9164)
+
+## Quick start on Windows
+
+From the repository root, use Python 3.12 and install the pinned CPU dependencies into a virtual environment.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install monai==1.6.1
+.\.venv\Scripts\python.exe -m monai_gate --rank local --out runs\local-01
+```
+
+Each run requires a new output directory. A successful replay writes `report.json`, `actions.jsonl`, and `mask-before-after.png`. The original mask is on the left, the candidate is on the right, and red marks non-binary voxels. Exit codes are `0` for a successful replay or rank-only run, `1` for an execution error or failed check, and `2` for a hold.
+
+For a quick command that uses only the standard library, run `py -3.12 -m monai_gate --rank-only --out runs\rank-01`. It reports the selected case and its public source.
+
+## Live SIE run
+
+Set `SIE_API_KEY` in your environment using a [Superlinked console key](https://console.superlinked.com). The command uses the ranked case ID to select the registered replay. Enter only synthetic or public symptoms. [SIE reranker request contract](https://superlinked.com/models/qwen-qwen3-reranker-0-6b)
+
+```powershell
+.\.venv\Scripts\python.exe -m monai_gate --rank sie --out runs\sie-01
+```
+
+## Submission progress
+
+| Case | Status |
+|---|---|
+| [Fractional labels](https://github.com/Project-MONAI/MONAI/issues/9224) | Implemented CPU replay and assertions |
+| [Affine geometry](https://github.com/Project-MONAI/MONAI/pull/9333) | Evidence registered, replay pending |
+| [Spacing metadata](https://github.com/Project-MONAI/MONAI/issues/9165) | Evidence registered, replay pending |
+
+See the [technical design](docs/technical-design.md) for acceptance checks, the SIE comparison, and the submission milestones. The repo’s original code and generated fixtures use the [MIT license](LICENSE). MONAI is installed separately under its [Apache-2.0 license](https://github.com/Project-MONAI/MONAI/blob/1.6.1/LICENSE).
