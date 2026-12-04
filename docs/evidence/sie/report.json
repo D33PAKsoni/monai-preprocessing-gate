@@ -1,0 +1,75 @@
+{
+  "ranker": "sie",
+  "symptom": "A categorical mask has decimals along its edges after lazy spacing, rotation, and padding.",
+  "model": "Qwen/Qwen3-Reranker-0.6B",
+  "request_id": null,
+  "scores": [
+    {
+      "item_id": "monai-9224",
+      "score": 0.9997262358665466
+    },
+    {
+      "item_id": "affine-geometry",
+      "score": 0.007190138567239046
+    },
+    {
+      "item_id": "spacing-metadata",
+      "score": 0.0005045374855399132
+    }
+  ],
+  "selected": {
+    "id": "monai-9224",
+    "text": "Lazy spacing, rotation, and padding turn discrete segmentation mask labels into fractional values. Test the per-label nearest-neighbor override.",
+    "source": "https://github.com/Project-MONAI/MONAI/issues/9224"
+  },
+  "status": "verified",
+  "result": {
+    "case_id": "monai-9224",
+    "monai_version": "1.6.1",
+    "torch_version": "2.14.1+cpu",
+    "fixture_sha256": "193b7ddb412d27e977fcc59546d6a92ef2f04b0ad1cae74ff5ee654025af3aa8",
+    "candidate_override": {
+      "label": {
+        "mode": "nearest"
+      }
+    },
+    "before": {
+      "shape": [
+        1,
+        72,
+        72,
+        72
+      ],
+      "fractional_voxels": 2469,
+      "non_binary_voxels": 2469,
+      "unique_value_count": 85,
+      "class_values": [
+        0,
+        1
+      ]
+    },
+    "after": {
+      "shape": [
+        1,
+        72,
+        72,
+        72
+      ],
+      "fractional_voxels": 0,
+      "non_binary_voxels": 0,
+      "unique_value_count": 2,
+      "class_values": [
+        0,
+        1
+      ]
+    },
+    "checks": {
+      "original_has_fractional_voxels": true,
+      "candidate_has_only_binary_voxels": true,
+      "candidate_preserves_both_classes": true,
+      "candidate_has_expected_shape": true
+    },
+    "verified": true,
+    "preview": "mask-before-after.png"
+  }
+}

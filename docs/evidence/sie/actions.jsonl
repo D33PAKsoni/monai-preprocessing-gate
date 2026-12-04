@@ -1,0 +1,4 @@
+{"time_utc": "2026-12-04T14:14:35.334938+00:00", "event": "started", "ranker": "sie", "rank_only": false}
+{"time_utc": "2026-12-04T14:14:36.678144+00:00", "event": "ranked", "scores": [{"item_id": "monai-9224", "score": 0.9997262358665466}, {"item_id": "affine-geometry", "score": 0.007190138567239046}, {"item_id": "spacing-metadata", "score": 0.0005045374855399132}]}
+{"time_utc": "2026-12-04T14:14:36.678654+00:00", "event": "replay_started", "case_id": "monai-9224"}
+{"time_utc": "2026-12-04T14:14:43.031543+00:00", "event": "replay_finished", "case_id": "monai-9224", "verified": true}

@@ -32,7 +32,17 @@ Each run requires a new output directory. A successful replay writes `report.jso
 
 For a quick command that uses only the standard library, run `py -3.12 -m monai_gate --rank-only --out runs\rank-01`. It reports the selected case and its public source.
 
+## Affine geometry replay
+
+On MONAI 1.6.1, `Spacingd` with `recompute_affine=True` lost the fixture's x-axis flip and moved its reported foreground centroid **141.73 mm** from the known world-space landmark. The staged run kept the grid used for resampling by setting `recompute_affine=False`, as allowed by the fixture manifest. The image and mask shared a `38 × 32 × 42` grid, the x-axis step was `−1.0 mm`, and the centroid was **0.224 mm** from the landmark, within `AF-01`'s `1.5 mm` limit. [Verification report](docs/evidence/affine-geometry/report.json) · [Action log](docs/evidence/affine-geometry/actions.jsonl)
+
+```powershell
+.\.venv\Scripts\python.exe -m monai_gate --rank local --symptom 'Recompute_affine loses the flipped axis and nonzero origin after anisotropic spacing.' --out runs\affine-01
+```
+
 ## Live SIE run
+
+The live `Qwen/Qwen3-Reranker-0.6B` run ranked `monai-9224` first with a score of `0.999726`. The replay passed the same checks as the local CPU run. The report includes all three scores and records a null request ID. [Live report](docs/evidence/sie/report.json) · [Action log](docs/evidence/sie/actions.jsonl)
 
 Set `SIE_API_KEY` in your environment using a [Superlinked console key](https://console.superlinked.com). The command uses the ranked case ID to select the registered replay. Enter only synthetic or public symptoms. [SIE reranker request contract](https://superlinked.com/models/qwen-qwen3-reranker-0-6b)
 
@@ -44,10 +54,10 @@ Set `SIE_API_KEY` in your environment using a [Superlinked console key](https://
 
 | Case | Status |
 |---|---|
-| [Fractional labels](https://github.com/Project-MONAI/MONAI/issues/9224) | Verified on CPU with the local ranker |
-| [Affine geometry](https://github.com/Project-MONAI/MONAI/pull/9333) | Evidence registered, replay pending |
+| [Fractional labels](https://github.com/Project-MONAI/MONAI/issues/9224) | Verified on CPU with both the local and live SIE rankers |
+| [Affine geometry](https://github.com/Project-MONAI/MONAI/pull/9333) | `AF-01` verified on CPU with the local ranker |
 | [Spacing metadata](https://github.com/Project-MONAI/MONAI/issues/9165) | Evidence registered, replay pending |
 
-The live SIE replay and ranking comparison are pending.
+The held-out ranking comparison is pending.
 
 See the [technical design](docs/technical-design.md) for acceptance checks, the SIE comparison, and the submission milestones. The repo’s original code and generated fixtures use the [MIT license](LICENSE). MONAI is installed separately under its [Apache-2.0 license](https://github.com/Project-MONAI/MONAI/blob/1.6.1/LICENSE).

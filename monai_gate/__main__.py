@@ -8,6 +8,7 @@ import re
 import sys
 from urllib.request import Request, urlopen
 
+from .affine_geometry import CASE_ID as AFFINE_CASE_ID, run_affine_geometry
 from .probe import CASE_ID, MONAI_VERSION, run_probe
 
 
@@ -21,7 +22,7 @@ CASES = (
         "source": "https://github.com/Project-MONAI/MONAI/issues/9224",
     },
     {
-        "id": "affine-geometry",
+        "id": AFFINE_CASE_ID,
         "text": "With recompute_affine enabled, anisotropic spacing loses a flipped axis and nonzero origin. Check the world-coordinate geometry.",
         "source": "https://github.com/Project-MONAI/MONAI/pull/9333",
     },
@@ -31,6 +32,7 @@ CASES = (
         "source": "https://github.com/Project-MONAI/MONAI/issues/9165",
     },
 )
+RUNNERS = {CASE_ID: run_probe, AFFINE_CASE_ID: run_affine_geometry}
 
 
 def local_rank(symptom):
@@ -131,16 +133,21 @@ def main(argv=None):
             if args.rank_only:
                 report["status"] = "ranked_only"
                 exit_code = 0
-            elif selected["id"] != CASE_ID:
+            elif selected["id"] not in RUNNERS:
                 report.update(status="held", reason="The selected case is documented and still needs a runner.")
                 record(log_path, "held", case_id=selected["id"], reason=report["reason"])
                 exit_code = 2
             else:
                 record(log_path, "replay_started", case_id=selected["id"])
-                result = run_probe(output_dir)
-                report.update(status="verified" if result["verified"] else "failed_checks", result=result)
-                record(log_path, "replay_finished", case_id=selected["id"], verified=result["verified"])
-                exit_code = 0 if result["verified"] else 1
+                result = RUNNERS[selected["id"]](output_dir)
+                if reason := result.get("hold_reason"):
+                    report.update(status="held", reason=reason)
+                    record(log_path, "held", case_id=selected["id"], reason=reason)
+                    exit_code = 2
+                else:
+                    report.update(status="verified" if result["verified"] else "failed_checks", result=result)
+                    record(log_path, "replay_finished", case_id=selected["id"], verified=result["verified"])
+                    exit_code = 0 if result["verified"] else 1
     except (ImportError, OSError, RuntimeError, ValueError, KeyError) as exc:
         report.update(status="error", reason=str(exc))
         record(log_path, "error", error_type=type(exc).__name__, reason=str(exc))

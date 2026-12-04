@@ -1,0 +1,235 @@
+{
+  "ranker": "local",
+  "symptom": "Recompute_affine loses the flipped axis and nonzero origin after anisotropic spacing.",
+  "scores": [
+    {
+      "item_id": "affine-geometry",
+      "score": 10
+    },
+    {
+      "item_id": "monai-9224",
+      "score": 3
+    },
+    {
+      "item_id": "spacing-metadata",
+      "score": 1
+    }
+  ],
+  "selected": {
+    "id": "affine-geometry",
+    "text": "With recompute_affine enabled, anisotropic spacing loses a flipped axis and nonzero origin. Check the world-coordinate geometry.",
+    "source": "https://github.com/Project-MONAI/MONAI/pull/9333"
+  },
+  "status": "verified",
+  "result": {
+    "case_id": "affine-geometry",
+    "monai_version": "1.6.1",
+    "torch_version": "2.14.1+cpu",
+    "fixture_manifest": {
+      "output_grid": "analytic",
+      "target_spacing_mm": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "landmark_mm": [
+        74.4,
+        -104.7,
+        51.0
+      ],
+      "landmark_tolerance_mm": 1.5
+    },
+    "input_shape": [
+      32,
+      36,
+      28
+    ],
+    "input_affine": [
+      [
+        -1.2,
+        0.0,
+        0.0,
+        90.0
+      ],
+      [
+        0.0,
+        0.9,
+        0.0,
+        -120.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.5,
+        30.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "original_settings": {
+      "recompute_affine": true
+    },
+    "candidate_override": {
+      "recompute_affine": false
+    },
+    "before": {
+      "image_shape": [
+        38,
+        32,
+        42
+      ],
+      "label_shape": [
+        38,
+        32,
+        42
+      ],
+      "image_affine": [
+        [
+          0.8421052631578947,
+          0.0,
+          0.0,
+          -0.07894736842105265
+        ],
+        [
+          0.0,
+          1.125,
+          0.0,
+          0.0625
+        ],
+        [
+          0.0,
+          0.0,
+          0.6666666666666666,
+          -0.16666666666666669
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "label_affine": [
+        [
+          0.8421052631578947,
+          0.0,
+          0.0,
+          -0.07894736842105265
+        ],
+        [
+          0.0,
+          1.125,
+          0.0,
+          0.0625
+        ],
+        [
+          0.0,
+          0.0,
+          0.6666666666666666,
+          -0.16666666666666669
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "shared_grid": true,
+      "label_x_step_mm": 0.8421052631578947,
+      "foreground_voxels": 1456,
+      "foreground_centroid_mm": [
+        12.973684210526315,
+        17.5,
+        13.833333333333334
+      ],
+      "landmark_error_mm": 141.7300017024598
+    },
+    "after": {
+      "image_shape": [
+        38,
+        32,
+        42
+      ],
+      "label_shape": [
+        38,
+        32,
+        42
+      ],
+      "image_affine": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -120.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          30.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "label_affine": [
+        [
+          -1.0,
+          0.0,
+          0.0,
+          90.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -120.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          30.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "shared_grid": true,
+      "label_x_step_mm": -1.0,
+      "foreground_voxels": 1456,
+      "foreground_centroid_mm": [
+        74.5,
+        -104.5,
+        51.0
+      ],
+      "landmark_error_mm": 0.22360679774997896
+    },
+    "checks": {
+      "original_loses_negative_x_direction": true,
+      "original_misses_landmark": true,
+      "candidate_shares_grid": true,
+      "candidate_preserves_negative_x_direction": true,
+      "candidate_centroid_within_tolerance": true
+    },
+    "verified": true,
+    "preview": "mask-before-after.png"
+  }
+}

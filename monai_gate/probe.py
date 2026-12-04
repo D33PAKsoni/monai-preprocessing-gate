@@ -64,7 +64,7 @@ def run_probe(output_dir: Path) -> dict:
 
     preview = None
     if before["shape"] == after["shape"] == EXPECTED_SHAPE:
-        _write_preview(output_dir / PREVIEW_NAME, before_mask, after_mask)
+        write_mask_preview(output_dir / PREVIEW_NAME, before_mask, after_mask)
         preview = PREVIEW_NAME
 
     return {
@@ -98,7 +98,7 @@ def _observe_mask(mask: Tensor) -> dict:
     }
 
 
-def _write_preview(path: Path, before: Tensor, after: Tensor) -> None:
+def write_mask_preview(path: Path, before: Tensor, after: Tensor) -> None:
     """Write mid-slices side by side, with non-binary voxels in red."""
 
     def pixels(mask: Tensor) -> list[list[float]]:
