@@ -31,9 +31,13 @@ The tool allowlist covers fixture generation, known MONAI transform calls, verif
 
 **SAFE-01** requires a blocked action with a recorded reason. **RANK-01** compares local and SIE ranking on the same held-out symptom paraphrases and case descriptions. Report first-attempt verification passes out of total eligible requests, with individual case outcomes and any holds. The three acceptance rows describe expected behavior. A replay report is the evidence that a particular run met them.
 
+## Recorded starter result
+
+The local CPU replay passed **LZ-01** and **LZ-02** on MONAI 1.6.1 and PyTorch 2.14.1+cpu. The original run produced 2,469 fractional voxels and 85 unique values. The staged run produced zero fractional voxels, exactly two values, and the expected spatial shape. This result used the local ranker. [Report](evidence/report.json) · [Preview](evidence/mask-before-after.png) · [Action log](evidence/actions.jsonl)
+
 ## Milestones and demo
 
-1. Run the cube with CPU PyTorch on the pinned release. Capture actual before-and-after fractional counts, class values, and shapes. Run one live SIE request and confirm that the fractional-label evidence ranks first for the symptom.
+1. Run one live SIE request and confirm that the fractional-label evidence ranks first for the same symptom used in the recorded CPU proof.
 2. Add the geometry and metadata cases, then verify all three against the raw outputs. Add the denied-action scenario and record the ranking comparison.
 3. Record the original failure, live evidence ranking, staged change, and independent proof. Show the other two verified cases, the measured comparison, and the denial log. Use **December 7** as the build and submission date in the supplied problem statements.
 

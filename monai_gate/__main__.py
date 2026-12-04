@@ -98,7 +98,9 @@ def main(argv=None):
 
     repo = Path(__file__).resolve().parents[1]
     output_dir = args.out.resolve()
-    if not output_dir.is_relative_to(repo) or ".git" in output_dir.relative_to(repo).parts:
+    if not output_dir.is_relative_to(repo) or any(
+        part.casefold() == ".git" for part in output_dir.relative_to(repo).parts
+    ):
         parser.error("--out must be a new directory inside the repository, outside .git.")
     if not args.symptom.strip():
         parser.error("--symptom must contain a description.")

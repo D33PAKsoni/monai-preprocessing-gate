@@ -11,13 +11,19 @@ Superlinked has permission to republish this project as an example.
 
 The starter replays a reported issue where lazy spacing, rotation, and padding turn a binary segmentation mask into fractional labels. The second run applies a nearest-neighbor override to the label key. The verifier expects the staged output to contain both classes `{0, 1}`, zero fractional voxels, and spatial shape `72 × 72 × 72`. [Upstream issue #9224](https://github.com/Project-MONAI/MONAI/issues/9224) · [Upstream workaround](https://github.com/Project-MONAI/MONAI/pull/9164)
 
+## Verified CPU replay
+
+On MONAI 1.6.1 and PyTorch 2.14.1+cpu, the original output contained **2,469 fractional voxels**. The override brought that count to **zero**, with both classes present and a `72 × 72 × 72` spatial shape. This run used the local ranker. [Verification report](docs/evidence/report.json) · [Action log](docs/evidence/actions.jsonl)
+
+![Original mask with red fractional values on the left and verified binary mask on the right](docs/evidence/mask-before-after.png)
+
 ## Quick start on Windows
 
 From the repository root, use Python 3.12 and install the pinned CPU dependencies into a virtual environment.
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
 .\.venv\Scripts\python.exe -m pip install monai==1.6.1
 .\.venv\Scripts\python.exe -m monai_gate --rank local --out runs\local-01
 ```
@@ -38,8 +44,10 @@ Set `SIE_API_KEY` in your environment using a [Superlinked console key](https://
 
 | Case | Status |
 |---|---|
-| [Fractional labels](https://github.com/Project-MONAI/MONAI/issues/9224) | Implemented CPU replay and assertions |
+| [Fractional labels](https://github.com/Project-MONAI/MONAI/issues/9224) | Verified on CPU with the local ranker |
 | [Affine geometry](https://github.com/Project-MONAI/MONAI/pull/9333) | Evidence registered, replay pending |
 | [Spacing metadata](https://github.com/Project-MONAI/MONAI/issues/9165) | Evidence registered, replay pending |
+
+The live SIE replay and ranking comparison are pending.
 
 See the [technical design](docs/technical-design.md) for acceptance checks, the SIE comparison, and the submission milestones. The repo’s original code and generated fixtures use the [MIT license](LICENSE). MONAI is installed separately under its [Apache-2.0 license](https://github.com/Project-MONAI/MONAI/blob/1.6.1/LICENSE).

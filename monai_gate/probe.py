@@ -50,7 +50,8 @@ def run_probe(output_dir: Path) -> dict:
         return pipeline({"label": image})["label"].as_tensor()
 
     before_mask = resample()
-    after_mask = resample({"label": {"mode": "nearest"}})
+    candidate_override = {"label": {"mode": "nearest"}}
+    after_mask = resample(candidate_override)
 
     before = _observe_mask(before_mask)
     after = _observe_mask(after_mask)
@@ -71,6 +72,7 @@ def run_probe(output_dir: Path) -> dict:
         "monai_version": str(monai.__version__),
         "torch_version": str(torch.__version__),
         "fixture_sha256": fixture_hash,
+        "candidate_override": candidate_override,
         "before": before,
         "after": after,
         "checks": checks,
