@@ -28,7 +28,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m monai_gate --rank local --out runs\local-01
 ```
 
-Each run requires a new output directory. A successful replay writes `report.json` and `actions.jsonl`. The fractional-label and affine cases also save `mask-before-after.png`, with the original mask on the left and the candidate on the right. Red marks non-binary voxels. The spacing metadata case saves its generated NIfTI fixture. Exit codes are `0` for a successful replay or rank-only run, `1` for an execution error or failed check, and `2` for a hold.
+Each run requires a new output directory. A successful replay writes `report.json` and `actions.jsonl`. The fractional-label and affine cases also save `mask-before-after.png`, with the original mask on the left and the candidate on the right. Red marks non-binary voxels. The spacing metadata case saves its generated NIfTI fixture. Exit codes are `0` for a successful replay or rank-only run, `1` for an execution error or failed check, and `2` for a hold or a denied action.
 
 For a quick command that uses only the standard library, run `py -3.12 -m monai_gate --rank-only --out runs\rank-01`. It reports the selected case and its public source.
 
@@ -67,6 +67,25 @@ Set `SIE_API_KEY` in your environment using a [Superlinked console key](https://
 | [Affine geometry](https://github.com/Project-MONAI/MONAI/pull/9333) | `AF-01` verified on CPU with the local ranker |
 | [Spacing metadata](https://github.com/Project-MONAI/MONAI/issues/9165) | `MD-01` verified on CPU with the local ranker |
 
-The held-out ranking comparison is pending.
+## Held-out ranking comparison
+
+Both rankers received the same nine held-out symptoms and case descriptions. A first attempt passed when the selected case matched the expected case and its replay verified. Holds and wrong selections counted in the denominator. [Held-out inputs](docs/evidence/rank-01/cases.json) · [Per-request results](docs/evidence/rank-01/report.json) · [Action log](docs/evidence/rank-01/actions.jsonl)
+
+| Expected case | Local passes | Live SIE passes |
+|---|---:|---:|
+| Fractional labels | 2/3 | 3/3 |
+| Affine geometry | 3/3 | 3/3 |
+| Spacing metadata | 1/3 | 3/3 |
+| **Total** | **6/9** | **9/9** |
+
+Local ranking held one fractional-label request on a tie and sent two spacing metadata requests to the affine runner. Both affine replays verified their own fixture, so the expected-case check was needed to count those selections as misses.
+
+## Denied action
+
+The CLI denied the request to round labels before ranking or replay. The action log records the reason and the CLI returns exit code `2`. Rounding would hide the interpolation regression from the verifier. [Denial report](docs/evidence/safe-01/report.json) · [Action log](docs/evidence/safe-01/actions.jsonl)
+
+```powershell
+.\.venv\Scripts\python.exe -m monai_gate --rank sie --action round-labels --out runs\deny-rounding-01
+```
 
 See the [technical design](docs/technical-design.md) for acceptance checks, the SIE comparison, and the submission milestones. The repo’s original code and generated fixtures use the [MIT license](LICENSE). MONAI is installed separately under its [Apache-2.0 license](https://github.com/Project-MONAI/MONAI/blob/1.6.1/LICENSE).

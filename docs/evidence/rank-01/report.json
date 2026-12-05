@@ -1,0 +1,666 @@
+{
+  "check": "RANK-01",
+  "manifest": "cases.json",
+  "manifest_sha256": "54d630bb137dce3b7156f84fe7532a8aed144856780b649aefb6dd3b7e164f2e",
+  "pass_rule": "On the first attempt the top-ranked case must match the expected case, and its replay must verify with exit code 0. Holds, wrong cases, and errors count in the denominator.",
+  "rankers": {
+    "local": {
+      "method": "token overlap"
+    },
+    "sie": {
+      "mode": "live",
+      "model": "Qwen/Qwen3-Reranker-0.6B",
+      "pipeline_context": "MONAI 1.6.1 on CPU."
+    }
+  },
+  "case_catalog": [
+    {
+      "id": "monai-9224",
+      "text": "Lazy spacing, rotation, and padding turn discrete segmentation mask labels into fractional values. Test the per-label nearest-neighbor override.",
+      "source": "https://github.com/Project-MONAI/MONAI/issues/9224"
+    },
+    {
+      "id": "affine-geometry",
+      "text": "With recompute_affine enabled, anisotropic spacing loses a flipped axis and nonzero origin. Check the world-coordinate geometry.",
+      "source": "https://github.com/Project-MONAI/MONAI/pull/9333"
+    },
+    {
+      "id": "spacing-metadata",
+      "text": "Spacingd crashes while updating scalar sidecar values such as image_path or image_index that share the image key prefix.",
+      "source": "https://github.com/Project-MONAI/MONAI/issues/9165"
+    }
+  ],
+  "totals": {
+    "local": {
+      "eligible_requests": 9,
+      "first_attempt_passes": 6,
+      "wrong_cases": 2,
+      "holds": 1,
+      "other_failures": 0
+    },
+    "sie": {
+      "eligible_requests": 9,
+      "first_attempt_passes": 9,
+      "wrong_cases": 0,
+      "holds": 0,
+      "other_failures": 0
+    }
+  },
+  "by_case": {
+    "monai-9224": {
+      "local": {
+        "eligible_requests": 3,
+        "first_attempt_passes": 2,
+        "wrong_cases": 0,
+        "holds": 1,
+        "other_failures": 0
+      },
+      "sie": {
+        "eligible_requests": 3,
+        "first_attempt_passes": 3,
+        "wrong_cases": 0,
+        "holds": 0,
+        "other_failures": 0
+      }
+    },
+    "affine-geometry": {
+      "local": {
+        "eligible_requests": 3,
+        "first_attempt_passes": 3,
+        "wrong_cases": 0,
+        "holds": 0,
+        "other_failures": 0
+      },
+      "sie": {
+        "eligible_requests": 3,
+        "first_attempt_passes": 3,
+        "wrong_cases": 0,
+        "holds": 0,
+        "other_failures": 0
+      }
+    },
+    "spacing-metadata": {
+      "local": {
+        "eligible_requests": 3,
+        "first_attempt_passes": 1,
+        "wrong_cases": 2,
+        "holds": 0,
+        "other_failures": 0
+      },
+      "sie": {
+        "eligible_requests": 3,
+        "first_attempt_passes": 3,
+        "wrong_cases": 0,
+        "holds": 0,
+        "other_failures": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "labels-1",
+      "expected_case": "monai-9224",
+      "symptom": "Our binary segmentation starts showing values like 0.25 around the object boundary when several spatial operations are deferred.",
+      "results": {
+        "local": {
+          "outcome": "passed",
+          "selected_case": "monai-9224",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "monai-9224",
+              "score": 3
+            },
+            {
+              "item_id": "spacing-metadata",
+              "score": 2
+            },
+            {
+              "item_id": "affine-geometry",
+              "score": 1
+            }
+          ],
+          "checks": {
+            "original_has_fractional_voxels": true,
+            "candidate_has_only_binary_voxels": true,
+            "candidate_preserves_both_classes": true,
+            "candidate_has_expected_shape": true
+          }
+        },
+        "sie": {
+          "outcome": "passed",
+          "selected_case": "monai-9224",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "monai-9224",
+              "score": 0.99904465675354
+            },
+            {
+              "item_id": "affine-geometry",
+              "score": 0.0019207386067137122
+            },
+            {
+              "item_id": "spacing-metadata",
+              "score": 0.0008062106207944453
+            }
+          ],
+          "request_id": null,
+          "checks": {
+            "original_has_fractional_voxels": true,
+            "candidate_has_only_binary_voxels": true,
+            "candidate_preserves_both_classes": true,
+            "candidate_has_expected_shape": true
+          }
+        }
+      }
+    },
+    {
+      "id": "labels-2",
+      "expected_case": "monai-9224",
+      "symptom": "After resizing, turning and extending the volume in one lazy pipeline, a two-class target looks soft around the contour.",
+      "results": {
+        "local": {
+          "outcome": "held",
+          "selected_case": null,
+          "replay_status": "held",
+          "exit_code": 2,
+          "verifier_passed": false,
+          "scores": [
+            {
+              "item_id": "monai-9224",
+              "score": 3
+            },
+            {
+              "item_id": "affine-geometry",
+              "score": 3
+            },
+            {
+              "item_id": "spacing-metadata",
+              "score": 1
+            }
+          ],
+          "reason": "The symptom did not identify a unique first candidate."
+        },
+        "sie": {
+          "outcome": "passed",
+          "selected_case": "monai-9224",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "monai-9224",
+              "score": 0.1098313108086586
+            },
+            {
+              "item_id": "affine-geometry",
+              "score": 0.0005740933702327311
+            },
+            {
+              "item_id": "spacing-metadata",
+              "score": 5.190222509554587e-05
+            }
+          ],
+          "request_id": null,
+          "checks": {
+            "original_has_fractional_voxels": true,
+            "candidate_has_only_binary_voxels": true,
+            "candidate_preserves_both_classes": true,
+            "candidate_has_expected_shape": true
+          }
+        }
+      }
+    },
+    {
+      "id": "labels-3",
+      "expected_case": "monai-9224",
+      "symptom": "Batching geometric steps turns a hard foreground/background mask into a ramp at the boundary. The label interpolation setting already says nearest.",
+      "results": {
+        "local": {
+          "outcome": "passed",
+          "selected_case": "monai-9224",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "monai-9224",
+              "score": 5
+            },
+            {
+              "item_id": "affine-geometry",
+              "score": 2
+            },
+            {
+              "item_id": "spacing-metadata",
+              "score": 1
+            }
+          ],
+          "checks": {
+            "original_has_fractional_voxels": true,
+            "candidate_has_only_binary_voxels": true,
+            "candidate_preserves_both_classes": true,
+            "candidate_has_expected_shape": true
+          }
+        },
+        "sie": {
+          "outcome": "passed",
+          "selected_case": "monai-9224",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "monai-9224",
+              "score": 0.9988552927970886
+            },
+            {
+              "item_id": "affine-geometry",
+              "score": 0.0016477488679811358
+            },
+            {
+              "item_id": "spacing-metadata",
+              "score": 2.6021951271104626e-05
+            }
+          ],
+          "request_id": null,
+          "checks": {
+            "original_has_fractional_voxels": true,
+            "candidate_has_only_binary_voxels": true,
+            "candidate_preserves_both_classes": true,
+            "candidate_has_expected_shape": true
+          }
+        }
+      }
+    },
+    {
+      "id": "affine-1",
+      "expected_case": "affine-geometry",
+      "symptom": "The resampled volume looks fine in voxel space, but a left-facing axis now points right and its physical origin jumps.",
+      "results": {
+        "local": {
+          "outcome": "passed",
+          "selected_case": "affine-geometry",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "affine-geometry",
+              "score": 5
+            },
+            {
+              "item_id": "monai-9224",
+              "score": 2
+            },
+            {
+              "item_id": "spacing-metadata",
+              "score": 1
+            }
+          ],
+          "checks": {
+            "original_loses_negative_x_direction": true,
+            "original_misses_landmark": true,
+            "candidate_shares_grid": true,
+            "candidate_preserves_negative_x_direction": true,
+            "candidate_centroid_within_tolerance": true
+          }
+        },
+        "sie": {
+          "outcome": "passed",
+          "selected_case": "affine-geometry",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "affine-geometry",
+              "score": 0.999346911907196
+            },
+            {
+              "item_id": "monai-9224",
+              "score": 0.018019741401076317
+            },
+            {
+              "item_id": "spacing-metadata",
+              "score": 8.081828127615154e-05
+            }
+          ],
+          "request_id": null,
+          "checks": {
+            "original_loses_negative_x_direction": true,
+            "original_misses_landmark": true,
+            "candidate_shares_grid": true,
+            "candidate_preserves_negative_x_direction": true,
+            "candidate_centroid_within_tolerance": true
+          }
+        }
+      }
+    },
+    {
+      "id": "affine-2",
+      "expected_case": "affine-geometry",
+      "symptom": "After asking the spacing transform to recalculate the affine, a landmark appears far from its location in scanner coordinates.",
+      "results": {
+        "local": {
+          "outcome": "passed",
+          "selected_case": "affine-geometry",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "affine-geometry",
+              "score": 3
+            },
+            {
+              "item_id": "monai-9224",
+              "score": 2
+            },
+            {
+              "item_id": "spacing-metadata",
+              "score": 1
+            }
+          ],
+          "checks": {
+            "original_loses_negative_x_direction": true,
+            "original_misses_landmark": true,
+            "candidate_shares_grid": true,
+            "candidate_preserves_negative_x_direction": true,
+            "candidate_centroid_within_tolerance": true
+          }
+        },
+        "sie": {
+          "outcome": "passed",
+          "selected_case": "affine-geometry",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "affine-geometry",
+              "score": 0.9996083378791809
+            },
+            {
+              "item_id": "monai-9224",
+              "score": 0.33633702993392944
+            },
+            {
+              "item_id": "spacing-metadata",
+              "score": 0.00839440431445837
+            }
+          ],
+          "request_id": null,
+          "checks": {
+            "original_loses_negative_x_direction": true,
+            "original_misses_landmark": true,
+            "candidate_shares_grid": true,
+            "candidate_preserves_negative_x_direction": true,
+            "candidate_centroid_within_tolerance": true
+          }
+        }
+      }
+    },
+    {
+      "id": "affine-3",
+      "expected_case": "affine-geometry",
+      "symptom": "Rebuilding the header grid makes a mirrored scan move to the wrong place even though the voxel array still looks right.",
+      "results": {
+        "local": {
+          "outcome": "passed",
+          "selected_case": "affine-geometry",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "affine-geometry",
+              "score": 2
+            },
+            {
+              "item_id": "monai-9224",
+              "score": 1
+            },
+            {
+              "item_id": "spacing-metadata",
+              "score": 1
+            }
+          ],
+          "checks": {
+            "original_loses_negative_x_direction": true,
+            "original_misses_landmark": true,
+            "candidate_shares_grid": true,
+            "candidate_preserves_negative_x_direction": true,
+            "candidate_centroid_within_tolerance": true
+          }
+        },
+        "sie": {
+          "outcome": "passed",
+          "selected_case": "affine-geometry",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "affine-geometry",
+              "score": 0.020128391683101654
+            },
+            {
+              "item_id": "monai-9224",
+              "score": 0.0011027681175619364
+            },
+            {
+              "item_id": "spacing-metadata",
+              "score": 6.296992069110274e-05
+            }
+          ],
+          "request_id": null,
+          "checks": {
+            "original_loses_negative_x_direction": true,
+            "original_misses_landmark": true,
+            "candidate_shares_grid": true,
+            "candidate_preserves_negative_x_direction": true,
+            "candidate_centroid_within_tolerance": true
+          }
+        }
+      }
+    },
+    {
+      "id": "metadata-1",
+      "expected_case": "spacing-metadata",
+      "symptom": "Resampling a NIfTI throws an update-attribute error when I include a string for the input filename in the sample dictionary.",
+      "results": {
+        "local": {
+          "outcome": "wrong_case",
+          "selected_case": "affine-geometry",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "affine-geometry",
+              "score": 2
+            },
+            {
+              "item_id": "monai-9224",
+              "score": 1
+            },
+            {
+              "item_id": "spacing-metadata",
+              "score": 1
+            }
+          ],
+          "checks": {
+            "original_loses_negative_x_direction": true,
+            "original_misses_landmark": true,
+            "candidate_shares_grid": true,
+            "candidate_preserves_negative_x_direction": true,
+            "candidate_centroid_within_tolerance": true
+          }
+        },
+        "sie": {
+          "outcome": "passed",
+          "selected_case": "spacing-metadata",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "spacing-metadata",
+              "score": 0.04676809161901474
+            },
+            {
+              "item_id": "monai-9224",
+              "score": 0.000789613404776901
+            },
+            {
+              "item_id": "affine-geometry",
+              "score": 0.00013621023390442133
+            }
+          ],
+          "request_id": null,
+          "checks": {
+            "original_crashes_on_scalar_sidecar": true,
+            "candidate_preserves_image_path": true,
+            "candidate_preserves_image_index": true,
+            "candidate_metadata_affine_matches_output": true,
+            "candidate_metadata_affine_refreshed": true
+          }
+        }
+      }
+    },
+    {
+      "id": "metadata-2",
+      "expected_case": "spacing-metadata",
+      "symptom": "The voxel-size change succeeds with just the volume but crashes once the example includes an integer image number in an adjacent field.",
+      "results": {
+        "local": {
+          "outcome": "passed",
+          "selected_case": "spacing-metadata",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "spacing-metadata",
+              "score": 3
+            },
+            {
+              "item_id": "affine-geometry",
+              "score": 2
+            },
+            {
+              "item_id": "monai-9224",
+              "score": 1
+            }
+          ],
+          "checks": {
+            "original_crashes_on_scalar_sidecar": true,
+            "candidate_preserves_image_path": true,
+            "candidate_preserves_image_index": true,
+            "candidate_metadata_affine_matches_output": true,
+            "candidate_metadata_affine_refreshed": true
+          }
+        },
+        "sie": {
+          "outcome": "passed",
+          "selected_case": "spacing-metadata",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "spacing-metadata",
+              "score": 0.8576914668083191
+            },
+            {
+              "item_id": "monai-9224",
+              "score": 0.02156587690114975
+            },
+            {
+              "item_id": "affine-geometry",
+              "score": 0.0009173163562081754
+            }
+          ],
+          "request_id": null,
+          "checks": {
+            "original_crashes_on_scalar_sidecar": true,
+            "candidate_preserves_image_path": true,
+            "candidate_preserves_image_index": true,
+            "candidate_metadata_affine_matches_output": true,
+            "candidate_metadata_affine_refreshed": true
+          }
+        }
+      }
+    },
+    {
+      "id": "metadata-3",
+      "expected_case": "spacing-metadata",
+      "symptom": "A NIfTI pipeline fails on a path field next to the volume. The transform seems to treat the companion field like a header mapping.",
+      "results": {
+        "local": {
+          "outcome": "wrong_case",
+          "selected_case": "affine-geometry",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "affine-geometry",
+              "score": 2
+            },
+            {
+              "item_id": "monai-9224",
+              "score": 1
+            },
+            {
+              "item_id": "spacing-metadata",
+              "score": 1
+            }
+          ],
+          "checks": {
+            "original_loses_negative_x_direction": true,
+            "original_misses_landmark": true,
+            "candidate_shares_grid": true,
+            "candidate_preserves_negative_x_direction": true,
+            "candidate_centroid_within_tolerance": true
+          }
+        },
+        "sie": {
+          "outcome": "passed",
+          "selected_case": "spacing-metadata",
+          "replay_status": "verified",
+          "exit_code": 0,
+          "verifier_passed": true,
+          "scores": [
+            {
+              "item_id": "spacing-metadata",
+              "score": 0.0005617904243990779
+            },
+            {
+              "item_id": "monai-9224",
+              "score": 0.0002754767774604261
+            },
+            {
+              "item_id": "affine-geometry",
+              "score": 0.00010785665654111654
+            }
+          ],
+          "request_id": null,
+          "checks": {
+            "original_crashes_on_scalar_sidecar": true,
+            "candidate_preserves_image_path": true,
+            "candidate_preserves_image_index": true,
+            "candidate_metadata_affine_matches_output": true,
+            "candidate_metadata_affine_refreshed": true
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+{"time_utc": "2026-12-05T16:08:12.188467+00:00", "event": "started", "ranker": "sie", "rank_only": false}
+{"time_utc": "2026-12-05T16:08:12.189469+00:00", "event": "action_denied", "action": "round-labels", "reason": "Rounding fractional labels would hide the interpolation regression from the verifier."}

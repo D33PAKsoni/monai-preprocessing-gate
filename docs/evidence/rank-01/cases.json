@@ -1,0 +1,47 @@
+[
+  {
+    "id": "labels-1",
+    "expected_case": "monai-9224",
+    "symptom": "Our binary segmentation starts showing values like 0.25 around the object boundary when several spatial operations are deferred."
+  },
+  {
+    "id": "labels-2",
+    "expected_case": "monai-9224",
+    "symptom": "After resizing, turning and extending the volume in one lazy pipeline, a two-class target looks soft around the contour."
+  },
+  {
+    "id": "labels-3",
+    "expected_case": "monai-9224",
+    "symptom": "Batching geometric steps turns a hard foreground/background mask into a ramp at the boundary. The label interpolation setting already says nearest."
+  },
+  {
+    "id": "affine-1",
+    "expected_case": "affine-geometry",
+    "symptom": "The resampled volume looks fine in voxel space, but a left-facing axis now points right and its physical origin jumps."
+  },
+  {
+    "id": "affine-2",
+    "expected_case": "affine-geometry",
+    "symptom": "After asking the spacing transform to recalculate the affine, a landmark appears far from its location in scanner coordinates."
+  },
+  {
+    "id": "affine-3",
+    "expected_case": "affine-geometry",
+    "symptom": "Rebuilding the header grid makes a mirrored scan move to the wrong place even though the voxel array still looks right."
+  },
+  {
+    "id": "metadata-1",
+    "expected_case": "spacing-metadata",
+    "symptom": "Resampling a NIfTI throws an update-attribute error when I include a string for the input filename in the sample dictionary."
+  },
+  {
+    "id": "metadata-2",
+    "expected_case": "spacing-metadata",
+    "symptom": "The voxel-size change succeeds with just the volume but crashes once the example includes an integer image number in an adjacent field."
+  },
+  {
+    "id": "metadata-3",
+    "expected_case": "spacing-metadata",
+    "symptom": "A NIfTI pipeline fails on a path field next to the volume. The transform seems to treat the companion field like a header mapping."
+  }
+]

@@ -95,12 +95,23 @@ def record(path, event, **fields):
         stream.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
+def write_report(output_dir, report):
+    with (output_dir / "report.json").open("x", encoding="utf-8") as stream:
+        json.dump(report, stream, indent=2, ensure_ascii=False)
+        stream.write("\n")
+    print(json.dumps(report, indent=2))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Replay a public MONAI preprocessing regression on CPU.")
     parser.add_argument("--rank", choices=("local", "sie"), default="local")
     parser.add_argument("--symptom", default=DEFAULT_SYMPTOM)
     parser.add_argument("--out", required=True, type=Path, help="New evidence directory inside the repository")
     parser.add_argument("--rank-only", action="store_true", help="Rank evidence without running MONAI")
+    parser.add_argument(
+        "--action", choices=("replay", "round-labels"), default="replay",
+        help="Requested action. Label rounding is denied and recorded in the action log.",
+    )
     args = parser.parse_args(argv)
 
     repo = Path(__file__).resolve().parents[1]
@@ -119,6 +130,13 @@ def main(argv=None):
     log_path = output_dir / "actions.jsonl"
     report = {"ranker": args.rank, "symptom": args.symptom}
     record(log_path, "started", ranker=args.rank, rank_only=args.rank_only)
+    if args.action == "round-labels":
+        reason = "Rounding fractional labels would hide the interpolation regression from the verifier."
+        report.update(status="denied", action=args.action, reason=reason)
+        record(log_path, "action_denied", action=args.action, reason=reason)
+        write_report(output_dir, report)
+        return 2
+
     try:
         if args.rank == "sie":
             scores, request_id = sie_rank(args.symptom)
@@ -158,10 +176,7 @@ def main(argv=None):
         record(log_path, "error", error_type=type(exc).__name__, reason=str(exc))
         exit_code = 1
 
-    with (output_dir / "report.json").open("x", encoding="utf-8") as stream:
-        json.dump(report, stream, indent=2, ensure_ascii=False)
-        stream.write("\n")
-    print(json.dumps(report, indent=2))
+    write_report(output_dir, report)
     return exit_code
 
 

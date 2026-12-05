@@ -1,0 +1,71 @@
+{"example_id": "labels-1", "ranker": "local", "time_utc": "2026-12-05T16:08:12.926880+00:00", "event": "started", "rank_only": false}
+{"example_id": "labels-1", "ranker": "local", "time_utc": "2026-12-05T16:08:12.928852+00:00", "event": "ranked", "scores": [{"item_id": "monai-9224", "score": 3}, {"item_id": "spacing-metadata", "score": 2}, {"item_id": "affine-geometry", "score": 1}]}
+{"example_id": "labels-1", "ranker": "local", "time_utc": "2026-12-05T16:08:12.928852+00:00", "event": "replay_started", "case_id": "monai-9224"}
+{"example_id": "labels-1", "ranker": "sie", "time_utc": "2026-12-05T16:08:19.573966+00:00", "event": "started", "rank_only": false}
+{"example_id": "labels-1", "ranker": "sie", "time_utc": "2026-12-05T16:08:20.921322+00:00", "event": "ranked", "scores": [{"item_id": "monai-9224", "score": 0.99904465675354}, {"item_id": "affine-geometry", "score": 0.0019207386067137122}, {"item_id": "spacing-metadata", "score": 0.0008062106207944453}]}
+{"example_id": "labels-1", "ranker": "sie", "time_utc": "2026-12-05T16:08:20.921835+00:00", "event": "replay_started", "case_id": "monai-9224"}
+{"example_id": "labels-1", "ranker": "local", "time_utc": "2026-12-05T16:08:24.960606+00:00", "event": "replay_finished", "case_id": "monai-9224", "verified": true}
+{"example_id": "labels-2", "ranker": "local", "time_utc": "2026-12-05T16:08:24.995274+00:00", "event": "started", "rank_only": false}
+{"example_id": "labels-2", "ranker": "local", "time_utc": "2026-12-05T16:08:24.996784+00:00", "event": "ranked", "scores": [{"item_id": "monai-9224", "score": 3}, {"item_id": "affine-geometry", "score": 3}, {"item_id": "spacing-metadata", "score": 1}]}
+{"example_id": "labels-2", "ranker": "local", "time_utc": "2026-12-05T16:08:24.997797+00:00", "event": "held", "reason": "The symptom did not identify a unique first candidate."}
+{"example_id": "labels-3", "ranker": "local", "time_utc": "2026-12-05T16:08:25.025869+00:00", "event": "started", "rank_only": false}
+{"example_id": "labels-3", "ranker": "local", "time_utc": "2026-12-05T16:08:25.027377+00:00", "event": "ranked", "scores": [{"item_id": "monai-9224", "score": 5}, {"item_id": "affine-geometry", "score": 2}, {"item_id": "spacing-metadata", "score": 1}]}
+{"example_id": "labels-3", "ranker": "local", "time_utc": "2026-12-05T16:08:25.027377+00:00", "event": "replay_started", "case_id": "monai-9224"}
+{"example_id": "labels-3", "ranker": "local", "time_utc": "2026-12-05T16:08:25.155306+00:00", "event": "replay_finished", "case_id": "monai-9224", "verified": true}
+{"example_id": "affine-1", "ranker": "local", "time_utc": "2026-12-05T16:08:25.170305+00:00", "event": "started", "rank_only": false}
+{"example_id": "affine-1", "ranker": "local", "time_utc": "2026-12-05T16:08:25.171303+00:00", "event": "ranked", "scores": [{"item_id": "affine-geometry", "score": 5}, {"item_id": "monai-9224", "score": 2}, {"item_id": "spacing-metadata", "score": 1}]}
+{"example_id": "affine-1", "ranker": "local", "time_utc": "2026-12-05T16:08:25.171303+00:00", "event": "replay_started", "case_id": "affine-geometry"}
+{"example_id": "affine-1", "ranker": "local", "time_utc": "2026-12-05T16:08:25.213768+00:00", "event": "replay_finished", "case_id": "affine-geometry", "verified": true}
+{"example_id": "affine-2", "ranker": "local", "time_utc": "2026-12-05T16:08:25.245043+00:00", "event": "started", "rank_only": false}
+{"example_id": "affine-2", "ranker": "local", "time_utc": "2026-12-05T16:08:25.246041+00:00", "event": "ranked", "scores": [{"item_id": "affine-geometry", "score": 3}, {"item_id": "monai-9224", "score": 2}, {"item_id": "spacing-metadata", "score": 1}]}
+{"example_id": "affine-2", "ranker": "local", "time_utc": "2026-12-05T16:08:25.246041+00:00", "event": "replay_started", "case_id": "affine-geometry"}
+{"example_id": "affine-2", "ranker": "local", "time_utc": "2026-12-05T16:08:25.289725+00:00", "event": "replay_finished", "case_id": "affine-geometry", "verified": true}
+{"example_id": "affine-3", "ranker": "local", "time_utc": "2026-12-05T16:08:25.313807+00:00", "event": "started", "rank_only": false}
+{"example_id": "affine-3", "ranker": "local", "time_utc": "2026-12-05T16:08:25.314809+00:00", "event": "ranked", "scores": [{"item_id": "affine-geometry", "score": 2}, {"item_id": "monai-9224", "score": 1}, {"item_id": "spacing-metadata", "score": 1}]}
+{"example_id": "affine-3", "ranker": "local", "time_utc": "2026-12-05T16:08:25.314809+00:00", "event": "replay_started", "case_id": "affine-geometry"}
+{"example_id": "affine-3", "ranker": "local", "time_utc": "2026-12-05T16:08:25.351511+00:00", "event": "replay_finished", "case_id": "affine-geometry", "verified": true}
+{"example_id": "metadata-1", "ranker": "local", "time_utc": "2026-12-05T16:08:25.370555+00:00", "event": "started", "rank_only": false}
+{"example_id": "metadata-1", "ranker": "local", "time_utc": "2026-12-05T16:08:25.371569+00:00", "event": "ranked", "scores": [{"item_id": "affine-geometry", "score": 2}, {"item_id": "monai-9224", "score": 1}, {"item_id": "spacing-metadata", "score": 1}]}
+{"example_id": "metadata-1", "ranker": "local", "time_utc": "2026-12-05T16:08:25.371569+00:00", "event": "replay_started", "case_id": "affine-geometry"}
+{"example_id": "metadata-1", "ranker": "local", "time_utc": "2026-12-05T16:08:25.410824+00:00", "event": "replay_finished", "case_id": "affine-geometry", "verified": true}
+{"example_id": "metadata-2", "ranker": "local", "time_utc": "2026-12-05T16:08:25.435541+00:00", "event": "started", "rank_only": false}
+{"example_id": "metadata-2", "ranker": "local", "time_utc": "2026-12-05T16:08:25.436544+00:00", "event": "ranked", "scores": [{"item_id": "spacing-metadata", "score": 3}, {"item_id": "affine-geometry", "score": 2}, {"item_id": "monai-9224", "score": 1}]}
+{"example_id": "metadata-2", "ranker": "local", "time_utc": "2026-12-05T16:08:25.437538+00:00", "event": "replay_started", "case_id": "spacing-metadata"}
+{"example_id": "metadata-2", "ranker": "local", "time_utc": "2026-12-05T16:08:25.482266+00:00", "event": "replay_finished", "case_id": "spacing-metadata", "verified": true}
+{"example_id": "metadata-3", "ranker": "local", "time_utc": "2026-12-05T16:08:25.509859+00:00", "event": "started", "rank_only": false}
+{"example_id": "metadata-3", "ranker": "local", "time_utc": "2026-12-05T16:08:25.511888+00:00", "event": "ranked", "scores": [{"item_id": "affine-geometry", "score": 2}, {"item_id": "monai-9224", "score": 1}, {"item_id": "spacing-metadata", "score": 1}]}
+{"example_id": "metadata-3", "ranker": "local", "time_utc": "2026-12-05T16:08:25.512889+00:00", "event": "replay_started", "case_id": "affine-geometry"}
+{"example_id": "metadata-3", "ranker": "local", "time_utc": "2026-12-05T16:08:25.553338+00:00", "event": "replay_finished", "case_id": "affine-geometry", "verified": true}
+{"example_id": "labels-1", "ranker": "sie", "time_utc": "2026-12-05T16:08:26.599358+00:00", "event": "replay_finished", "case_id": "monai-9224", "verified": true}
+{"example_id": "labels-2", "ranker": "sie", "time_utc": "2026-12-05T16:08:26.616885+00:00", "event": "started", "rank_only": false}
+{"example_id": "labels-2", "ranker": "sie", "time_utc": "2026-12-05T16:08:27.725762+00:00", "event": "ranked", "scores": [{"item_id": "monai-9224", "score": 0.1098313108086586}, {"item_id": "affine-geometry", "score": 0.0005740933702327311}, {"item_id": "spacing-metadata", "score": 5.190222509554587e-05}]}
+{"example_id": "labels-2", "ranker": "sie", "time_utc": "2026-12-05T16:08:27.727275+00:00", "event": "replay_started", "case_id": "monai-9224"}
+{"example_id": "labels-2", "ranker": "sie", "time_utc": "2026-12-05T16:08:27.839278+00:00", "event": "replay_finished", "case_id": "monai-9224", "verified": true}
+{"example_id": "labels-3", "ranker": "sie", "time_utc": "2026-12-05T16:08:27.860333+00:00", "event": "started", "rank_only": false}
+{"example_id": "labels-3", "ranker": "sie", "time_utc": "2026-12-05T16:08:28.926506+00:00", "event": "ranked", "scores": [{"item_id": "monai-9224", "score": 0.9988552927970886}, {"item_id": "affine-geometry", "score": 0.0016477488679811358}, {"item_id": "spacing-metadata", "score": 2.6021951271104626e-05}]}
+{"example_id": "labels-3", "ranker": "sie", "time_utc": "2026-12-05T16:08:28.927510+00:00", "event": "replay_started", "case_id": "monai-9224"}
+{"example_id": "labels-3", "ranker": "sie", "time_utc": "2026-12-05T16:08:29.053662+00:00", "event": "replay_finished", "case_id": "monai-9224", "verified": true}
+{"example_id": "affine-1", "ranker": "sie", "time_utc": "2026-12-05T16:08:29.074239+00:00", "event": "started", "rank_only": false}
+{"example_id": "affine-1", "ranker": "sie", "time_utc": "2026-12-05T16:08:30.075394+00:00", "event": "ranked", "scores": [{"item_id": "affine-geometry", "score": 0.999346911907196}, {"item_id": "monai-9224", "score": 0.018019741401076317}, {"item_id": "spacing-metadata", "score": 8.081828127615154e-05}]}
+{"example_id": "affine-1", "ranker": "sie", "time_utc": "2026-12-05T16:08:30.076369+00:00", "event": "replay_started", "case_id": "affine-geometry"}
+{"example_id": "affine-1", "ranker": "sie", "time_utc": "2026-12-05T16:08:30.109917+00:00", "event": "replay_finished", "case_id": "affine-geometry", "verified": true}
+{"example_id": "affine-2", "ranker": "sie", "time_utc": "2026-12-05T16:08:30.125438+00:00", "event": "started", "rank_only": false}
+{"example_id": "affine-2", "ranker": "sie", "time_utc": "2026-12-05T16:08:31.188121+00:00", "event": "ranked", "scores": [{"item_id": "affine-geometry", "score": 0.9996083378791809}, {"item_id": "monai-9224", "score": 0.33633702993392944}, {"item_id": "spacing-metadata", "score": 0.00839440431445837}]}
+{"example_id": "affine-2", "ranker": "sie", "time_utc": "2026-12-05T16:08:31.188121+00:00", "event": "replay_started", "case_id": "affine-geometry"}
+{"example_id": "affine-2", "ranker": "sie", "time_utc": "2026-12-05T16:08:31.211049+00:00", "event": "replay_finished", "case_id": "affine-geometry", "verified": true}
+{"example_id": "affine-3", "ranker": "sie", "time_utc": "2026-12-05T16:08:31.234227+00:00", "event": "started", "rank_only": false}
+{"example_id": "affine-3", "ranker": "sie", "time_utc": "2026-12-05T16:08:34.823021+00:00", "event": "ranked", "scores": [{"item_id": "affine-geometry", "score": 0.020128391683101654}, {"item_id": "monai-9224", "score": 0.0011027681175619364}, {"item_id": "spacing-metadata", "score": 6.296992069110274e-05}]}
+{"example_id": "affine-3", "ranker": "sie", "time_utc": "2026-12-05T16:08:34.823021+00:00", "event": "replay_started", "case_id": "affine-geometry"}
+{"example_id": "affine-3", "ranker": "sie", "time_utc": "2026-12-05T16:08:34.851551+00:00", "event": "replay_finished", "case_id": "affine-geometry", "verified": true}
+{"example_id": "metadata-1", "ranker": "sie", "time_utc": "2026-12-05T16:08:34.865817+00:00", "event": "started", "rank_only": false}
+{"example_id": "metadata-1", "ranker": "sie", "time_utc": "2026-12-05T16:08:35.957482+00:00", "event": "ranked", "scores": [{"item_id": "spacing-metadata", "score": 0.04676809161901474}, {"item_id": "monai-9224", "score": 0.000789613404776901}, {"item_id": "affine-geometry", "score": 0.00013621023390442133}]}
+{"example_id": "metadata-1", "ranker": "sie", "time_utc": "2026-12-05T16:08:35.958486+00:00", "event": "replay_started", "case_id": "spacing-metadata"}
+{"example_id": "metadata-1", "ranker": "sie", "time_utc": "2026-12-05T16:08:35.979570+00:00", "event": "replay_finished", "case_id": "spacing-metadata", "verified": true}
+{"example_id": "metadata-2", "ranker": "sie", "time_utc": "2026-12-05T16:08:35.992891+00:00", "event": "started", "rank_only": false}
+{"example_id": "metadata-2", "ranker": "sie", "time_utc": "2026-12-05T16:08:37.052159+00:00", "event": "ranked", "scores": [{"item_id": "spacing-metadata", "score": 0.8576914668083191}, {"item_id": "monai-9224", "score": 0.02156587690114975}, {"item_id": "affine-geometry", "score": 0.0009173163562081754}]}
+{"example_id": "metadata-2", "ranker": "sie", "time_utc": "2026-12-05T16:08:37.054147+00:00", "event": "replay_started", "case_id": "spacing-metadata"}
+{"example_id": "metadata-2", "ranker": "sie", "time_utc": "2026-12-05T16:08:37.070582+00:00", "event": "replay_finished", "case_id": "spacing-metadata", "verified": true}
+{"example_id": "metadata-3", "ranker": "sie", "time_utc": "2026-12-05T16:08:37.084151+00:00", "event": "started", "rank_only": false}
+{"example_id": "metadata-3", "ranker": "sie", "time_utc": "2026-12-05T16:08:38.084679+00:00", "event": "ranked", "scores": [{"item_id": "spacing-metadata", "score": 0.0005617904243990779}, {"item_id": "monai-9224", "score": 0.0002754767774604261}, {"item_id": "affine-geometry", "score": 0.00010785665654111654}]}
+{"example_id": "metadata-3", "ranker": "sie", "time_utc": "2026-12-05T16:08:38.085709+00:00", "event": "replay_started", "case_id": "spacing-metadata"}
+{"example_id": "metadata-3", "ranker": "sie", "time_utc": "2026-12-05T16:08:38.106252+00:00", "event": "replay_finished", "case_id": "spacing-metadata", "verified": true}

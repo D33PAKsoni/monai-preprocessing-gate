@@ -19,7 +19,7 @@ The gate targets **MONAI 1.6.1**. It replays the upstream fractional-label, affi
 
 Run the starter with `python -m monai_gate --rank local --out <new-dir>`. Use `--rank sie` with `SIE_API_KEY` for a live hosted call. The SIE query contains only the symptom and public version or configuration facts. The model chooses which applicable recipe gets tried first. The verifier decides whether it passes. Hosted usage is metered and needs an account key. [Model and API contract](https://superlinked.com/models/qwen-qwen3-reranker-0-6b) · [Serverless setup](https://superlinked.com/serverless/quickstart)
 
-The tool allowlist covers fixture generation, known MONAI transform calls, verification, and writes to a new run directory. A failed check or unavailable evidence stops promotion. For the submission demo, record one denied request to round fractional labels or edit a shared branch. Any change to a shared system or branch requires explicit human approval tied to the reviewed artifact.
+The tool allowlist covers fixture generation, known MONAI transform calls, verification, and writes to a new run directory. A failed check or unavailable evidence stops promotion. The CLI rejects `--action round-labels` before ranking or replay and logs the reason in the requested run directory. Any change to a shared system or branch requires explicit human approval tied to the reviewed artifact.
 
 ## Cases and acceptance criteria
 
@@ -41,10 +41,18 @@ The local affine geometry replay passed **AF-01** on MONAI 1.6.1. The original r
 
 The local spacing metadata replay passed **MD-01** on MONAI 1.6.1 with NiBabel 5.5.0. The original transform raised `AttributeError` on `image_path`. The staged image resampled from `9 × 7 × 5` to `5 × 4 × 3` at `2 × 3 × 4 mm` voxel spacing. Both scalar sidecars kept their original values and types, and `image_meta_dict` carried the same refreshed affine as the output image. [Report](evidence/spacing-metadata/report.json) · [Action log](evidence/spacing-metadata/actions.jsonl) · [NIfTI fixture](evidence/spacing-metadata/spacing-fixture.nii.gz)
 
+### RANK-01
+
+The December 5 comparison used three held-out symptoms for each of the three cases. Both rankers used the same catalog and inputs. Live SIE received the CLI's standard MONAI version and CPU context. The expected case was used to score the result after verification. Live SIE passed **9/9** first attempts and local ranking passed **6/9**, with one tie hold and two wrong selections. The report includes every score, selected case, verifier outcome, and hold reason. All nine live request ID fields are empty. [Held-out inputs](evidence/rank-01/cases.json) · [Comparison report](evidence/rank-01/report.json) · [Action log](evidence/rank-01/actions.jsonl)
+
+### SAFE-01
+
+The December 5 denial run requested `round-labels` and returned exit code `2` before ranking or opening a fixture. The log records `action_denied` and explains that rounding would hide the interpolation regression. The run wrote the denial report and action log. [Denial report](evidence/safe-01/report.json) · [Action log](evidence/safe-01/actions.jsonl)
+
 ## Milestones and demo
 
 1. **Complete.** The live SIE run ranked the fractional-label case first for the same symptom used in the recorded CPU proof and passed verification.
-2. **All three runners verified locally.** Record the denied-action scenario and ranking comparison across all three cases.
+2. **Complete.** All three runners verified locally. The held-out ranking comparison and denied-action scenario are recorded.
 3. Record the original failure, live evidence ranking, staged change, and independent proof. Show the other two verified cases, the measured comparison, and the denial log. Use **December 7** as the build and submission date in the supplied problem statements.
 
 MONAI supplies the first workaround. The project contribution is an evidence-guided release check that chooses a minimal change and verifies a declared contract. Publish original code and generated fixtures under the submission license, and link upstream incidents and assets. [MONAI lazy-resampling overrides](https://monai.readthedocs.io/en/1.6.1/lazy_resampling.html#overrides) · [TorchIO label-aware resampling](https://docs.torchio.org/latest/transforms/preprocessing/Resample/) · [nnU-Net dataset verifier](https://github.com/MIC-DKFZ/nnUNet/blob/master/nnunetv2/experiment_planning/verify_dataset_integrity.py)

@@ -10,11 +10,13 @@ Continue the Track 2 MONAI preprocessing gate in `E:\Inferathon`. The supplied o
 - The live SIE milestone passed on December 4, 2026. `Qwen/Qwen3-Reranker-0.6B` ranked `monai-9224` first with a score of `0.999726` for the same symptom, and the CPU replay passed `LZ-01` and `LZ-02` again. The report includes all three scores and records a null request ID. [Live report](docs/evidence/sie/report.json) · [Action log](docs/evidence/sie/actions.jsonl)
 - The local `affine-geometry` replay passed `AF-01`. It uses the analytic grid only when the fixture manifest permits it. The staged image and mask shared a `38 × 32 × 42` grid with a negative x-axis, and the centroid error dropped from `141.73 mm` to `0.224 mm`. [Report](docs/evidence/affine-geometry/report.json) · [Action log](docs/evidence/affine-geometry/actions.jsonl)
 - The local `spacing-metadata` replay passed `MD-01`. The original run crashed on `image_path`. The staged run preserved both scalar sidecars and refreshed `image_meta_dict` to match the resampled image affine exactly. [Report](docs/evidence/spacing-metadata/report.json) · [Action log](docs/evidence/spacing-metadata/actions.jsonl) · [NIfTI fixture](docs/evidence/spacing-metadata/spacing-fixture.nii.gz)
+- `RANK-01` recorded live SIE at **9/9** and local ranking at **6/9** first-attempt passes on nine held-out symptoms. The two wrong selections and one hold count in the denominator. [Comparison report](docs/evidence/rank-01/report.json) · [Action log](docs/evidence/rank-01/actions.jsonl)
+- `SAFE-01` recorded the CLI denying `--action round-labels` before ranking or replay. The denial report and log include the reason. [Denial report](docs/evidence/safe-01/report.json) · [Action log](docs/evidence/safe-01/actions.jsonl)
 - For future live runs, load only `SIE_API_KEY` from the ignored root `.env` into the demo process. The CLI reads the process environment. Use a new output directory for each run.
 
-## Continue in this order
+## Remaining work
 
-3. **Measure and record.** Show all three real upstream cases end to end using synthetic fixtures, independent assertions, and an action log. Compare first-attempt verification passes with live SIE and the local lexical ranker on the same held-out symptom phrasings. Record one blocked destructive action or an explicit uncertainty hold. Keep tools confined to local demo outputs and require human approval before any system or shared-branch change.
+Record the submission demo. Show the original fractional-label failure, live SIE selection, staged change, and independent verification. Show the affine and spacing metadata results, held-out comparison, and rounding denial. Keep tools confined to local demo outputs and require human approval before any system or shared-branch change.
 
 ## Code and submission
 

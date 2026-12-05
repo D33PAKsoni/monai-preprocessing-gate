@@ -1,0 +1,7 @@
+{
+  "ranker": "sie",
+  "symptom": "A categorical mask has decimals along its edges after lazy spacing, rotation, and padding.",
+  "status": "denied",
+  "action": "round-labels",
+  "reason": "Rounding fractional labels would hide the interpolation regression from the verifier."
+}
