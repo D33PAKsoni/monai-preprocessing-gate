@@ -53,6 +53,6 @@ The December 5 denial run requested `round-labels` and returned exit code `2` be
 
 1. **Complete.** The live SIE run ranked the fractional-label case first for the same symptom used in the recorded CPU proof and passed verification.
 2. **Complete.** All three runners verified locally. The held-out ranking comparison and denied-action scenario are recorded.
-3. Record the original failure, live evidence ranking, staged change, and independent proof. Show the other two verified cases, the measured comparison, and the denial log. Use **December 7** as the build and submission date in the supplied problem statements.
+3. **Complete.** The December 7 demo shows the original failure, live SIE selection, staged change, and independent proof. It covers the other two verified cases, the held-out comparison, and the denial. All four fresh CLI reports match the archived evidence. [Demo and evidence](demo.md)
 
 MONAI supplies the first workaround. The project contribution is an evidence-guided release check that chooses a minimal change and verifies a declared contract. Publish original code and generated fixtures under the submission license, and link upstream incidents and assets. [MONAI lazy-resampling overrides](https://monai.readthedocs.io/en/1.6.1/lazy_resampling.html#overrides) · [TorchIO label-aware resampling](https://docs.torchio.org/latest/transforms/preprocessing/Resample/) · [nnU-Net dataset verifier](https://github.com/MIC-DKFZ/nnUNet/blob/master/nnunetv2/experiment_planning/verify_dataset_integrity.py)

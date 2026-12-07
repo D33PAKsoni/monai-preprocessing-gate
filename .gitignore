@@ -5,4 +5,25 @@ __pycache__/
 runs/
 
 output/
+
+# Local handoffs and AI coding-tool configuration
 HANDOFF.md
+AGENTS.md
+AGENTS.override.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+.agents/
+.codex/
+.claude/
+.cursor/
+.gemini/
+.windsurf/
+.cursorrules
+.cursorignore
+.windsurfrules
+.aider.conf.yml
+.aider.chat.history.md
+.aider.input.history
+.aider.tags.cache.v4/
+/.github/copilot-instructions.md

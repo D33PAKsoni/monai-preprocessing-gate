@@ -1,0 +1,14 @@
+{"demo_case": "affine", "time_utc": "2026-12-07T17:44:26.554180+00:00", "event": "started", "ranker": "local", "rank_only": false}
+{"demo_case": "affine", "time_utc": "2026-12-07T17:44:26.556169+00:00", "event": "ranked", "scores": [{"item_id": "affine-geometry", "score": 10}, {"item_id": "monai-9224", "score": 3}, {"item_id": "spacing-metadata", "score": 1}]}
+{"demo_case": "affine", "time_utc": "2026-12-07T17:44:26.557173+00:00", "event": "replay_started", "case_id": "affine-geometry"}
+{"demo_case": "affine", "time_utc": "2026-12-07T17:44:35.197079+00:00", "event": "replay_finished", "case_id": "affine-geometry", "verified": true}
+{"demo_case": "metadata", "time_utc": "2026-12-07T17:44:35.215073+00:00", "event": "started", "ranker": "local", "rank_only": false}
+{"demo_case": "metadata", "time_utc": "2026-12-07T17:44:35.217077+00:00", "event": "ranked", "scores": [{"item_id": "spacing-metadata", "score": 7}, {"item_id": "monai-9224", "score": 2}, {"item_id": "affine-geometry", "score": 1}]}
+{"demo_case": "metadata", "time_utc": "2026-12-07T17:44:35.217077+00:00", "event": "replay_started", "case_id": "spacing-metadata"}
+{"demo_case": "metadata", "time_utc": "2026-12-07T17:44:35.255072+00:00", "event": "replay_finished", "case_id": "spacing-metadata", "verified": true}
+{"demo_case": "denial", "time_utc": "2026-12-07T17:44:35.271075+00:00", "event": "started", "ranker": "sie", "rank_only": false}
+{"demo_case": "denial", "time_utc": "2026-12-07T17:44:35.271075+00:00", "event": "action_denied", "action": "round-labels", "reason": "Rounding fractional labels would hide the interpolation regression from the verifier."}
+{"demo_case": "sie", "time_utc": "2026-12-07T17:44:37.384174+00:00", "event": "started", "ranker": "sie", "rank_only": false}
+{"demo_case": "sie", "time_utc": "2026-12-07T17:44:38.930152+00:00", "event": "ranked", "scores": [{"item_id": "monai-9224", "score": 0.9997262358665466}, {"item_id": "affine-geometry", "score": 0.007190138567239046}, {"item_id": "spacing-metadata", "score": 0.0005045374855399132}]}
+{"demo_case": "sie", "time_utc": "2026-12-07T17:44:38.931151+00:00", "event": "replay_started", "case_id": "monai-9224"}
+{"demo_case": "sie", "time_utc": "2026-12-07T17:44:43.343121+00:00", "event": "replay_finished", "case_id": "monai-9224", "verified": true}

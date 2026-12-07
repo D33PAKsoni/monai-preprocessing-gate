@@ -9,6 +9,8 @@ Infer-a-Thon 2026 · Track 2 · Agentic Engineering
 
 Superlinked has permission to republish this project as an example.
 
+[Watch the 2:14 submission demo](docs/demo/monai-preprocessing-gate-demo.mp4) · [Demo walkthrough and evidence](docs/demo.md)
+
 The starter replays a reported issue where lazy spacing, rotation, and padding turn a binary segmentation mask into fractional labels. The second run applies a nearest-neighbor override to the label key. The verifier expects the staged output to contain both classes `{0, 1}`, zero fractional voxels, and spatial shape `72 × 72 × 72`. [Upstream issue #9224](https://github.com/Project-MONAI/MONAI/issues/9224) · [Upstream workaround](https://github.com/Project-MONAI/MONAI/pull/9164)
 
 ## Verified CPU replay
